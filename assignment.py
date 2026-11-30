@@ -1,4 +1,5 @@
 # Tax rates for each country
+
 countries = {
     "UK": 10,
     "Bangladesh": 25,
@@ -15,3 +16,16 @@ fuel_types = {
     "Hybrid": 0.8,
     "Electric": 0.5
 }
+
+
+import tkinter as tk
+
+# Create the main window
+root = tk.Tk()
+root.title("International Car Tax System")
+root.geometry("450x400")
+
+
+
+# Run the window
+root.mainloop()
