@@ -18,14 +18,35 @@ fuel_types = {
 }
 
 
+
 import tkinter as tk
 
-# Create the main window
 root = tk.Tk()
 root.title("International Car Tax System")
 root.geometry("450x400")
 
+# Country and fuel types
+countries = ["UK", "Bangladesh", "Japan", "Germany", "USA", "India"]
+fuels = ["Petrol", "Diesel", "Hybrid", "Electric"]
 
+# Heading
+tk.Label(
+    root,
+    text="International Car Tax System",
+    font=("Arial", 17, "bold")
+).pack(pady=15)
 
-# Run the window
+# Country selection
+tk.Label(root, text="Select Country").pack()
+
+country_box = tk.StringVar()
+tk.OptionMenu(root, country_box, *countries).pack(pady=5)
+
+# Fuel selection
+tk.Label(root, text="Select Fuel Type").pack()
+
+fuel_box = tk.StringVar()
+tk.OptionMenu(root, fuel_box, *fuels).pack(pady=5)
+
 root.mainloop()
+
