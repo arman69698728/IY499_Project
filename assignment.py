@@ -48,5 +48,11 @@ tk.Label(root, text="Select Fuel Type").pack()
 fuel_box = tk.StringVar()
 tk.OptionMenu(root, fuel_box, *fuels).pack(pady=5)
 
+# Enter car price
+tk.Label(root, text="Enter Car Price").pack(pady=5)
+
+price_entry = tk.Entry(root)
+price_entry.pack(pady=5)
+
 root.mainloop()
 
