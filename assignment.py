@@ -1,6 +1,5 @@
 # Tax rates for each country
-
-countries = {
+tax_rates = {
     "UK": 10,
     "Bangladesh": 25,
     "Japan": 8,
@@ -17,16 +16,30 @@ fuel_types = {
     "Electric": 0.5
 }
 
+# Calculate car tax
+def calculate_tax():
+    country = country_box.get()
+    fuel = fuel_box.get()
+    price = float(price_entry.get())
 
+    tax = price * tax_rates[country] / 100
+    tax = tax * fuel_types[fuel]
+
+    total = price + tax
+
+    result_label.config(
+        text=f"Car Tax: {tax:.2f}\nTotal Price: {total:.2f}"
+    )
 
 import tkinter as tk
 
+# Create the main window
 root = tk.Tk()
 root.title("International Car Tax System")
-root.geometry("450x400")
+root.geometry("450x450")
 
-# Country and fuel types
-countries = ["UK", "Bangladesh", "Japan", "Germany", "USA", "India"]
+# Country and fuel options
+country_list = ["UK", "Bangladesh", "Japan", "Germany", "USA", "India"]
 fuels = ["Petrol", "Diesel", "Hybrid", "Electric"]
 
 # Heading
@@ -40,7 +53,7 @@ tk.Label(
 tk.Label(root, text="Select Country").pack()
 
 country_box = tk.StringVar()
-tk.OptionMenu(root, country_box, *countries).pack(pady=5)
+tk.OptionMenu(root, country_box, *country_list).pack(pady=5)
 
 # Fuel selection
 tk.Label(root, text="Select Fuel Type").pack()
@@ -54,5 +67,20 @@ tk.Label(root, text="Enter Car Price").pack(pady=5)
 price_entry = tk.Entry(root)
 price_entry.pack(pady=5)
 
-root.mainloop()
+# Calculate button
+tk.Button(
+    root,
+    text="Calculate Tax",
+    command=calculate_tax
+).pack(pady=10)
 
+# Show result
+result_label = tk.Label(
+    root,
+    text="",
+    font=("Arial", 13, "bold")
+)
+result_label.pack(pady=10)
+
+# Run the program
+root.mainloop()
